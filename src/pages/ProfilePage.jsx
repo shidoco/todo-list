@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/useAuth.js';
+import { apiUrl } from '../utils/api.js';
 
 function ProfilePage() {
     const { user, token } = useAuth();
@@ -22,7 +23,7 @@ function ProfilePage() {
                     credentials: 'include',
                 };
 
-                const response = await fetch('/api/tasks', options);
+                const response = await fetch(apiUrl('/api/tasks'), options);
 
                 if (response.status === 401) {
                     throw new Error('Unauthorized');

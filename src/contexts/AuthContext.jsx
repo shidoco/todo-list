@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AuthContext from './AuthContextValue.js';
+import { apiUrl } from '../utils/api.js';
 
 export function AuthProvider({ children }) {
 
@@ -9,7 +10,7 @@ export function AuthProvider({ children }) {
 
   const register = async (name, userEmail, password, recaptchaToken) => {
     try {
-      const response = await fetch('/api/users/register', {
+      const response = await fetch(apiUrl('/api/users/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email: userEmail, password, recaptchaToken }),
@@ -45,8 +46,8 @@ export function AuthProvider({ children }) {
         credentials: 'include',
         };
     
-        const response = await fetch('/api/users/logon', options);
-        const data = await response.json();
+        const response = await fetch(apiUrl('/api/users/logon'), options);
+        const data = await response.json().catch(() => ({}));
     
         if (response.status === 200 && data.name && data.csrfToken) {
         // Success: Update state
@@ -58,7 +59,9 @@ export function AuthProvider({ children }) {
         // Failure: Return error
             return {
                 success: false,
-                error: `Authentication failed: ${data?.message}`,
+                error: data?.message || data?.error || (response.status === 401
+                  ? 'Invalid email or password.'
+                  : `Authentication failed (HTTP ${response.status}).`),
         };
         }
     } catch {
@@ -88,8 +91,8 @@ export function AuthProvider({ children }) {
             credentials: 'include',
             };
     
-            const response = await fetch('/api/users/logoff', options);
-            const data = await response.json();
+            const response = await fetch(apiUrl('/api/users/logoff'), options);
+            const data = await response.json().catch(() => ({}));
     
             if (response.status === 200 || response.ok) {
             // Success: Update state
