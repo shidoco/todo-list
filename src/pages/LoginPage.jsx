@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router';
-import { useAuth } from '../contexts/AuthContext';
+import { Link, useNavigate, useLocation } from 'react-router';
+import { useAuth } from '../contexts/useAuth.js';
 
 function LoginPage() {
     const { login, isAuthenticated } = useAuth();
@@ -92,6 +92,9 @@ function LoginPage() {
                 >
                     {isLoggingOn ? 'Logging in...' : 'Log On'}
                 </button>
+                <p className="text-center text-sm text-[#62555c]">
+                    New here? <Link className="font-bold text-[#9b3d64] underline" to="/register">Create an account</Link>
+                </p>
             </form>
         </main>
     );

@@ -1,20 +1,40 @@
-import { createContext, useContext, useState } from 'react';
-
-const AuthContext = createContext();
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
-}
+import { useState } from 'react';
+import AuthContext from './AuthContextValue.js';
 
 export function AuthProvider({ children }) {
 
   const [email, setEmail] = useState('');
   const [token, setToken] = useState('');
   const [user, setUser] = useState('');
+
+  const register = async (name, userEmail, password, recaptchaToken) => {
+    try {
+      const response = await fetch('/api/users/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email: userEmail, password, recaptchaToken }),
+        credentials: 'include',
+      });
+      const data = await response.json();
+
+      if (response.status === 201 && data.user?.name && data.csrfToken) {
+        setUser(data.user);
+        setEmail(data.user.email);
+        setToken(data.csrfToken);
+        return { success: true };
+      }
+
+      return {
+        success: false,
+        error: data?.message || 'Registration failed.',
+      };
+    } catch {
+      return {
+        success: false,
+        error: 'Network error during registration.',
+      };
+    }
+  };
   
   const login = async (userEmail, password) => {
     try {
@@ -104,6 +124,7 @@ export function AuthProvider({ children }) {
     email,
     token,
     isAuthenticated: !!token,
+    register,
     login,
     logout,
   };
