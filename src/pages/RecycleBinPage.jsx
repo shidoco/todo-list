@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../contexts/useAuth.js';
+import { apiUrl } from '../utils/api.js';
 
 function RecycleBinPage() {
   const { token } = useAuth();
@@ -9,7 +10,7 @@ function RecycleBinPage() {
   const [error, setError] = useState('');
 
   const requestTrash = useCallback(async () => {
-    const response = await fetch('/api/tasks?trashOnly=true&limit=100', {
+    const response = await fetch(apiUrl('/api/tasks?trashOnly=true&limit=100'), {
       headers: { 'X-CSRF-TOKEN': token },
       credentials: 'include',
     });
@@ -40,7 +41,7 @@ function RecycleBinPage() {
     setBusyAction(actionKey);
     setError('');
     try {
-      const response = await fetch(url, {
+      const response = await fetch(apiUrl(url), {
         method,
         headers: { 'X-CSRF-TOKEN': token },
         credentials: 'include',

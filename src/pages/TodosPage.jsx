@@ -8,6 +8,7 @@ import StatusFilter from '../shared/StatusFilter.jsx';
 import { useAuth } from '../contexts/useAuth.js';
 import { todoReducer, initialTodoState, TODO_ACTIONS } from '../reducers/todoReducer.js';
 import useDebounce from '../utils/useDebounce.js';
+import { apiUrl } from '../utils/api.js';
 
 function TodosPage() {
   const { token } = useAuth();
@@ -32,7 +33,7 @@ function TodosPage() {
     try {
       const params = new URLSearchParams({ sortBy, sortDirection, limit: 100 });
       if (debouncedFilterTerm) params.set('find', debouncedFilterTerm);
-      const response = await fetch(`/api/tasks?${params}`, {
+      const response = await fetch(apiUrl(`/api/tasks?${params}`), {
         headers: { 'X-CSRF-TOKEN': token },
         credentials: 'include',
       });
@@ -68,7 +69,7 @@ function TodosPage() {
     const newTodo = { id: Date.now(), title: todoTitle, isCompleted: false };
     dispatch({ type: TODO_ACTIONS.ADD_TODO_START, payload: newTodo });
     try {
-      const response = await fetch('/api/tasks', {
+      const response = await fetch(apiUrl('/api/tasks'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -96,7 +97,7 @@ function TodosPage() {
     const originalTodo = todoList.find((todo) => todo.id === id);
     dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_START, payload: id });
     try {
-      const response = await fetch(`/api/tasks/${id}`, {
+      const response = await fetch(apiUrl(`/api/tasks/${id}`), {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -130,7 +131,7 @@ function TodosPage() {
       payload: { id: editedTodo.id, editedTodo },
     });
     try {
-      const response = await fetch(`/api/tasks/${editedTodo.id}`, {
+      const response = await fetch(apiUrl(`/api/tasks/${editedTodo.id}`), {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -164,7 +165,7 @@ function TodosPage() {
     const originalTodo = todoList.find((todo) => todo.id === id);
     dispatch({ type: TODO_ACTIONS.DELETE_TODO_START, payload: { id } });
     try {
-      const response = await fetch(`/api/tasks/${id}/trash`, {
+      const response = await fetch(apiUrl(`/api/tasks/${id}/trash`), {
         method: 'PATCH',
         headers: { 'X-CSRF-TOKEN': token },
         credentials: 'include',
