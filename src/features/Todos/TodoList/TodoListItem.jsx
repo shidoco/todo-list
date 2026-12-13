@@ -80,7 +80,7 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo, onDeleteTodo }) {
               type="button"
               onClick={() => onDeleteTodo(todo.id)}
             >
-              Delete
+              Move to recycle bin
             </button>
           </>
         )}

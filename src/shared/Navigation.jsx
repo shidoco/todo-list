@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import { useAuth } from '../contexts/AuthContext.jsx';
+import { useAuth } from '../contexts/useAuth.js';
 
 function Navigation() {
     const { isAuthenticated } = useAuth();
@@ -18,6 +18,11 @@ function Navigation() {
                     <li>
                         <NavLink to="/todos" className={({ isActive }) => `site-nav-link${isActive ? ' site-nav-link-active' : ''}`}>
                         Todos
+                        </NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/recycle-bin" className={({ isActive }) => `site-nav-link${isActive ? ' site-nav-link-active' : ''}`}>
+                        Recycle bin
                         </NavLink>
                     </li>
                     <li>

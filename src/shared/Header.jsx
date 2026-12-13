@@ -1,5 +1,5 @@
 import Logoff from '../features/Logoff.jsx';
-import { useAuth } from '../contexts/AuthContext.jsx';
+import { useAuth } from '../contexts/useAuth.js';
 import Navigation from './Navigation.jsx';
 import { Link } from 'react-router';
 
