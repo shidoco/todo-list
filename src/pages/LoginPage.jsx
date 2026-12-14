@@ -48,7 +48,7 @@ function LoginPage() {
                 className="surface-card w-full max-w-md space-y-6 p-6 sm:p-9"
             >
                 <header className="text-center">
-                    <h1 className="page-title text-3xl">Log in</h1>
+                    <h1 className="page-title text-3xl">Log In</h1>
                 </header>
 
                 {authError && (
@@ -93,7 +93,7 @@ function LoginPage() {
                     {isLoggingOn ? 'Logging in...' : 'Log On'}
                 </button>
                 <p className="text-center text-sm text-[#62555c]">
-                    New here? <Link className="font-bold text-[#9b3d64] underline" to="/register">Create an account</Link>
+                    New here? <Link className="font-bold text-[#9b3d64] underline" to="/register">Create an Account</Link>
                 </p>
             </form>
         </main>

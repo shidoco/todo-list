@@ -182,7 +182,7 @@ function TodosPage() {
     <main className="page-container">
       <section className="surface-card space-y-7 p-5 sm:p-9">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><h1 className="page-title">My Todos</h1></div>
+          <div><h1 className="page-title">My To-Dos</h1></div>
           <div className="rounded-xl bg-[#f9edf2] px-4 py-3 text-center">
             <p className="text-2xl font-extrabold leading-none text-[#bd527c]">{todoList.length}</p>
             <p className="mt-1 text-xs font-extrabold uppercase tracking-wide text-[#82757c]">Tasks</p>
@@ -208,7 +208,7 @@ function TodosPage() {
 
         {debouncedLoading && (
           <div className="rounded-xl bg-[#f9edf2] px-4 py-3 text-sm font-bold text-[#765b68]" role="status">
-            Loading todos...
+            Loading to-dos...
           </div>
         )}
 

@@ -101,7 +101,7 @@ function RegisterPage() {
     <main className="page-container flex justify-center">
       <form onSubmit={handleSubmit} className="surface-card w-full max-w-md space-y-6 p-6 sm:p-9">
         <header className="text-center">
-          <h1 className="page-title text-3xl">Create account</h1>
+          <h1 className="page-title text-3xl">Create Account</h1>
         </header>
 
         {(authError || captchaError || !recaptchaSiteKey) && (

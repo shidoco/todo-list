@@ -76,7 +76,7 @@ function RecycleBinPage() {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="page-title">Recycle bin</h1>
-            <p className="mt-2 text-sm text-[#62555c]">Restore tasks or permanently remove them.</p>
+            <p className="mt-2 text-sm text-[#62555c]">Restore to-dos or permanently remove them.</p>
           </div>
           <button
             className="danger-button"
