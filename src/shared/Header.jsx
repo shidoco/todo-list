@@ -14,7 +14,7 @@ function Header() {
               <path d="m6 12 4 4 8-9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          <span>Todo List</span>
+          <span>To-Do List</span>
         </Link>
         <Navigation />
         <div className="header-action">

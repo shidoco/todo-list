@@ -3,7 +3,7 @@ import { useAuth } from '../contexts/useAuth.js';
 import { apiUrl } from '../utils/api.js';
 
 function ProfilePage() {
-    const { user, token } = useAuth();
+    const { user, token, isAuthenticated, logout } = useAuth();
     const [stats, setStats] = useState({ total: 0, completedNum: 0, active: 0, percentage: 'N/A'});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -60,15 +60,41 @@ function ProfilePage() {
         fetchTodoStats();
     }, [token])
 
+    async function deleteUser(userid) {
+
+        if (!window.confirm(`Are you sure you want to delete your account?`)) return;
+
+        try {
+
+            const options = {
+                method: 'DELETE',
+                headers: { 'X-CSRF-TOKEN' : token },
+                credentials: 'include',
+            }
+
+            const response = await fetch(apiUrl(`/api/users/deleteuser`), options);
+
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
+                throw new Error(data.message || "Failed to delete user.");
+            }
+
+            await logout();
+            Navigate("/login", { replace: true });
+        } catch (err) {
+            setError(err.message);
+        }
+    }
+
     return (
         <main className="page-container">
             <section className="surface-card space-y-8 p-5 sm:p-9">
                 <header>
-                    <h1 className="page-title">User Profile</h1>
+                    <h1 className="page-title">Profile</h1>
                 </header>
 
                 <section className="border-t border-[#f0e7eb] pt-6">
-                    <h2 className="font-[Rubik] text-xl font-semibold text-[#44363d]">Account details</h2>
+                    <h2 className="font-[Rubik] text-xl font-semibold text-[#44363d]">Account Details</h2>
 
                     {loading && <p className="mt-4 text-[#82757c]">Loading profile...</p>}
                     {error && <p className="status-message mt-4">{error}</p>}
@@ -88,14 +114,14 @@ function ProfilePage() {
                 </section>
 
                 <section className="border-t border-[#f0e7eb] pt-6">
-                    <h2 className="font-[Rubik] text-xl font-semibold text-[#44363d]">Todo statistics</h2>
+                    <h2 className="font-[Rubik] text-xl font-semibold text-[#44363d]">To-do Statistics</h2>
 
                     {loading && <p className="mt-4 text-[#82757c]">Loading statistics...</p>}
 
                     {!loading && !error && (
                         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             <div className="rounded-2xl border border-[#efe5e9] bg-[#fcf8fa] p-4">
-                                <h3 className="text-sm font-extrabold text-[#82757c]">Total todos</h3>
+                                <h3 className="text-sm font-extrabold text-[#82757c]">Total To-Dos</h3>
                                 <p className="mt-2 font-[Rubik] text-3xl font-semibold text-[#bd527c]">{stats.total}</p>
                             </div>
                             <div className="rounded-2xl border border-[#efe5e9] bg-[#fcf8fa] p-4">
@@ -107,9 +133,10 @@ function ProfilePage() {
                                 <p className="mt-2 font-[Rubik] text-3xl font-semibold text-[#bd527c]">{stats.active}</p>
                             </div>
                             <div className="rounded-2xl border border-[#efe5e9] bg-[#fcf8fa] p-4">
-                                <h3 className="text-sm font-extrabold text-[#82757c]">Percentage complete</h3>
+                                <h3 className="text-sm font-extrabold text-[#82757c]">Percentage Complete</h3>
                                 <p className="mt-2 font-[Rubik] text-3xl font-semibold text-[#bd527c]">{stats.percentage}%</p>
                             </div>
+                            <button type="button" className="danger-button" onClick={deleteUser}>Delete Account</button>
                         </div>
                     )}
                 </section>

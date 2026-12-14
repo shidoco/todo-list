@@ -22,7 +22,7 @@ function Navigation() {
                     </li>
                     <li>
                         <NavLink to="/recycle-bin" className={({ isActive }) => `site-nav-link${isActive ? ' site-nav-link-active' : ''}`}>
-                        Recycle bin
+                        Recycle Bin
                         </NavLink>
                     </li>
                     <li>
